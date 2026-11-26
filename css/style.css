@@ -1,30 +1,26 @@
 /* Longitudinal Medical Data Analysis @ ISBI 2027 — site styles */
 
-/* Self-hosted fonts (latin subset). Roboto: SIL OFL 1.1 (fonts/OFL.txt); Roboto Slab: Apache 2.0 (fonts/LICENSE.txt). */
+/* Self-hosted fonts (latin subset); licenses in fonts/ (see README › Fonts). */
 @font-face {
   font-family: "Roboto";
-  font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("../fonts/roboto-400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Roboto";
-  font-style: normal;
   font-weight: 500;
   font-display: swap;
   src: url("../fonts/roboto-500.woff2") format("woff2");
 }
 @font-face {
   font-family: "Roboto";
-  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("../fonts/roboto-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Roboto Slab";
-  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("../fonts/roboto-slab-700.woff2") format("woff2");
@@ -148,7 +144,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .banner {
   text-align: center;
   padding: 3.5rem 1.25rem 3rem;
-  color: var(--banner-text);
+  color: var(--banner-text); /* default for any banner text */
   background:
     linear-gradient(180deg, var(--banner-overlay-top), var(--banner-overlay-bottom)),
     url("../img/lausanne-banner.jpg") center / cover no-repeat;
