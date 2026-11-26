@@ -1,5 +1,31 @@
 /* Longitudinal Medical Data Analysis @ ISBI 2027 — site styles */
 
+/* Self-hosted fonts (latin subset); licenses in fonts/ (see README › Fonts). */
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/roboto-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/roboto-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/roboto-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/roboto-slab-700.woff2") format("woff2");
+}
+
 :root {
   --theme: #1f7a8c;
   --theme-strong: #155a68;
@@ -13,6 +39,9 @@
   --footer-text: #d6e2e6;
   --footer-link: #8fd3e1;
   --logo-bg: transparent;
+  --banner-text: #ffffff;
+  --banner-overlay-top: rgba(10, 30, 38, 0.62);
+  --banner-overlay-bottom: rgba(10, 30, 38, 0.74);
   --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-heading: "Roboto Slab", Georgia, serif;
   --content-width: 1000px;
@@ -110,22 +139,28 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 /* ---------- Banner ---------- */
 
+/* Photo: Lake Geneva and the Alps from the Lavaux vineyards. The dark overlay
+   keeps --banner-text readable over any part of the photo (≥ 4.5:1 even over white). */
 .banner {
   text-align: center;
-  padding: 3rem 1.25rem 2rem;
-  background: linear-gradient(180deg, var(--bg-soft), var(--bg));
+  padding: 3.5rem 1.25rem 3rem;
+  color: var(--banner-text); /* default for any banner text */
+  background:
+    linear-gradient(180deg, var(--banner-overlay-top), var(--banner-overlay-bottom)),
+    url("../img/lausanne-banner.jpg") center / cover no-repeat;
 }
 
 .banner-logo {
   display: inline-block;
   padding: 0.5rem;
   border-radius: 12px;
-  background: var(--logo-bg);
+  background: #ffffff;
 }
 
 .banner-logo img { width: 160px; display: block; }
 
 .banner h1 {
+  color: var(--banner-text);
   font-size: clamp(1.8rem, 5vw, 2.8rem);
   margin: 1.25rem 0 0.5rem;
   overflow-wrap: break-word;
@@ -133,9 +168,15 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 .subtitle {
   font-size: 1.15rem;
-  color: var(--muted);
+  color: var(--banner-text);
   margin: 0 0 1rem;
 }
+
+.banner a,
+.banner a:hover,
+.banner a:focus-visible { color: var(--banner-text); }
+
+.banner a:focus-visible { outline-color: var(--banner-text); }
 
 .banner-link { font-weight: 500; }
 
@@ -147,9 +188,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   justify-content: center;
   align-items: center;
   gap: 1.5rem 3rem;
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 1rem 1.25rem 2rem;
+  padding: 1.5rem 0 0.5rem;
 }
 
 .partners img {
@@ -265,7 +304,7 @@ footer a { color: var(--footer-link); }
   section[id] { scroll-margin-top: 7rem; } /* nav wraps to ~2–3 lines */
   .nav-inner { justify-content: center; text-align: center; }
   .nav-links { justify-content: center; }
-  .banner { padding-top: 2rem; }
+  .banner { padding-top: 2.5rem; background-position: 55% 50%; }
   .banner-logo img { width: 120px; }
   .partners { gap: 1rem 1.5rem; }
   .partners img { height: 44px; }

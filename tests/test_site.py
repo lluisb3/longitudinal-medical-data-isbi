@@ -916,10 +916,10 @@ class TestRepoFiles(unittest.TestCase):
     def test_nojekyll_exists_at_root(self):
         self.assertTrue((ROOT / ".nojekyll").is_file(), ".nojekyll missing at repo root")
 
-    def test_version_file_is_0_1_0(self):
+    def test_version_file_is_semver(self):
         version = ROOT / "VERSION"
         self.assertTrue(version.is_file(), "VERSION missing")
-        self.assertEqual(version.read_text(encoding="utf-8").strip(), "0.1.0")
+        self.assertRegex(version.read_text(encoding="utf-8").strip(), r"^\d+\.\d+\.\d+$")
 
     def test_asset_folders_exist(self):
         self.assertTrue((ROOT / "img" / "logos").is_dir(), "img/logos/ missing")

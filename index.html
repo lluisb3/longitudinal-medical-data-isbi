@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Longitudinal Medical Data Analysis @ ISBI 2027</title>
   <meta name="description" content="Longitudinal Medical Data Analysis: a workshop at IEEE ISBI 2027 in Lausanne, Switzerland, on May 25, 2027. Call for papers, important dates, speakers and organizers.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Slab:wght@700&amp;display=swap">
+  <link rel="preload" href="fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/roboto-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,21 +26,21 @@
   </nav>
 
   <header id="top" class="banner">
-    <a class="banner-logo" href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener">
+    <a class="banner-logo" href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener" aria-describedby="new-tab-note">
       <img src="img/isbi2027-logo.png" alt="IEEE ISBI 2027 – International Symposium on Biomedical Imaging" width="320" height="223">
     </a>
     <h1>Longitudinal Medical Data Analysis</h1>
     <p class="subtitle">Workshop at IEEE ISBI 2027 · May 25, 2027 · Lausanne, Switzerland</p>
-    <a class="banner-link" href="https://biomedicalimaging.org/2027/workshops/" target="_blank" rel="noopener">See all ISBI 2027 workshops</a>
+    <a class="banner-link" href="https://biomedicalimaging.org/2027/workshops/" target="_blank" rel="noopener" aria-describedby="new-tab-note">See all ISBI 2027 workshops</a>
   </header>
 
-  <div class="partners">
-    <img src="img/logos/hes-so-valais.png" alt="HES-SO Valais-Wallis" width="328" height="112">
-    <img src="img/logos/chuv.png" alt="CHUV – Lausanne University Hospital" width="229" height="118">
-    <img src="img/logos/epfl.png" alt="EPFL" width="600" height="175">
-  </div>
-
   <main>
+
+    <div class="partners">
+      <img src="img/logos/hes-so-valais.png" alt="HES-SO Valais-Wallis" width="328" height="112">
+      <img src="img/logos/chuv.png" alt="CHUV – Lausanne University Hospital" width="229" height="118">
+      <img src="img/logos/epfl.png" alt="EPFL" width="600" height="175">
+    </div>
 
     <section id="intro">
       <h2>Introduction</h2>
@@ -68,7 +67,7 @@
       <h3>Guidelines</h3>
       <ul>
         <li>Submissions and reviews are managed through OpenReview. The submission link will be posted here when the portal opens. <!-- TODO: OpenReview URL --></li>
-        <li>We welcome original research papers of up to 4 pages in the official IEEE ISBI format, plus one page for references. Formatting instructions and templates: <a href="https://biomedicalimaging.org/2027/papers/" target="_blank" rel="noopener">ISBI 2027 author instructions</a>.
+        <li>We welcome original research papers of up to 4 pages in the official IEEE ISBI format, plus one page for references. Formatting instructions and templates: <a href="https://biomedicalimaging.org/2027/papers/" target="_blank" rel="noopener" aria-describedby="new-tab-note">ISBI 2027 author instructions</a>.
           <ul>
             <li>Papers must be anonymized and uploaded as a single PDF.</li>
             <li>Posting papers on preprint servers such as arXiv is permitted.</li>
@@ -132,8 +131,10 @@
 
   <footer>
     <p>© 2027 Longitudinal Medical Data Analysis Workshop @ IEEE ISBI 2027</p>
-    <p><a href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener">IEEE ISBI 2027 – International Symposium on Biomedical Imaging</a></p>
+    <p><a href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener" aria-describedby="new-tab-note">IEEE ISBI 2027 – International Symposium on Biomedical Imaging</a></p>
   </footer>
+
+  <span id="new-tab-note" hidden>Opens in a new tab</span>
 
 </body>
 </html>
