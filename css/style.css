@@ -1,0 +1,279 @@
+/* Longitudinal Medical Data Analysis @ ISBI 2027 — site styles */
+
+:root {
+  --theme: #1f7a8c;
+  --theme-strong: #155a68;
+  --text: #1f2328;
+  --muted: #57606a;
+  --bg: #ffffff;
+  --bg-soft: #f2f8fa;
+  --border: #d0e3e8;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --footer-bg: #14252b;
+  --footer-text: #d6e2e6;
+  --logo-bg: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme: #6cc4d6;
+    --theme-strong: #9bd9e6;
+    --text: #e6edf3;
+    --muted: #a3b1bc;
+    --bg: #11181c;
+    --bg-soft: #18262b;
+    --border: #2b3f46;
+    --nav-bg: rgba(17, 24, 28, 0.95);
+    --footer-bg: #0a1013;
+    --footer-text: #b8c6cc;
+    --logo-bg: #ffffff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  font-family: "Roboto Slab", Georgia, serif;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+a { color: var(--theme); }
+a:hover, a:focus-visible { color: var(--theme-strong); }
+a:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; }
+
+section[id] { scroll-margin-top: 4.5rem; }
+
+.muted { color: var(--muted); }
+
+/* ---------- Navigation ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+}
+
+.brand {
+  font-family: "Roboto Slab", Georgia, serif;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--theme); }
+
+/* ---------- Banner ---------- */
+
+.banner {
+  text-align: center;
+  padding: 3rem 1.25rem 2rem;
+  background: linear-gradient(180deg, var(--bg-soft), var(--bg));
+}
+
+.banner-logo {
+  display: inline-block;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: var(--logo-bg);
+}
+
+.banner-logo img { width: 160px; display: block; }
+
+.banner h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 1.25rem 0 0.5rem;
+  overflow-wrap: break-word;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.banner-link {
+  display: inline-block;
+  font-weight: 500;
+}
+
+/* ---------- Partner logos ---------- */
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.partners img {
+  height: 56px;
+  width: auto;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: var(--logo-bg);
+}
+
+/* ---------- Content ---------- */
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+main section { padding-top: 1.5rem; }
+
+main h2 {
+  font-size: 1.8rem;
+  border-bottom: 2px solid var(--theme);
+  padding-bottom: 0.3rem;
+  margin: 1.5rem 0 1rem;
+}
+
+main h3 { font-size: 1.3rem; margin: 1.75rem 0 0.75rem; }
+
+main li { margin-bottom: 0.4rem; }
+
+.dates-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--theme);
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem 1rem;
+}
+
+.dates-box h3 { margin-top: 0.75rem; }
+
+.dates-box ul { padding-left: 1.2rem; margin: 0; }
+
+.note {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.placeholder {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- Organizers ---------- */
+
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.team-member { text-align: center; }
+
+.photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--theme);
+  color: var(--bg);
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  border: 3px solid var(--border);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.member-role { margin: 0.1rem 0 0.6rem; font-size: 0.95rem; }
+
+.member-bio { text-align: left; font-size: 0.95rem; margin: 0; }
+
+/* ---------- Footer ---------- */
+
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  font-size: 0.92rem;
+}
+
+footer p { margin: 0.25rem 0; }
+
+footer a { color: #8fd3e1; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  section[id] { scroll-margin-top: 7rem; } /* nav wraps to ~2–3 lines */
+  .nav-inner { justify-content: center; text-align: center; }
+  .nav-links { justify-content: center; }
+  .banner { padding-top: 2rem; }
+  .banner-logo img { width: 120px; }
+  .partners { gap: 1rem 1.5rem; }
+  .partners img { height: 44px; }
+  main h2 { font-size: 1.5rem; }
+  .dates-box { padding: 0.5rem 1rem 1rem; }
+  .team-container { grid-template-columns: 1fr; }
+}
