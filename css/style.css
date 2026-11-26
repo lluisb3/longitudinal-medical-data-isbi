@@ -11,7 +11,11 @@
   --nav-bg: rgba(255, 255, 255, 0.95);
   --footer-bg: #14252b;
   --footer-text: #d6e2e6;
+  --footer-link: #8fd3e1;
   --logo-bg: transparent;
+  --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Roboto Slab", Georgia, serif;
+  --content-width: 1000px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,7 +40,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.65;
   color: var(--text);
@@ -44,9 +48,8 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: var(--font-heading);
   line-height: 1.25;
-  color: var(--text);
 }
 
 a { color: var(--theme); }
@@ -67,11 +70,10 @@ section[id] { scroll-margin-top: 4.5rem; }
   z-index: 10;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(6px);
 }
 
 .nav-inner {
-  max-width: 1000px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 0.6rem 1.25rem;
   display: flex;
@@ -82,7 +84,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 
 .brand {
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
@@ -135,10 +137,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   margin: 0 0 1rem;
 }
 
-.banner-link {
-  display: inline-block;
-  font-weight: 500;
-}
+.banner-link { font-weight: 500; }
 
 /* ---------- Partner logos ---------- */
 
@@ -148,7 +147,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   justify-content: center;
   align-items: center;
   gap: 1.5rem 3rem;
-  max-width: 1000px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 1rem 1.25rem 2rem;
 }
@@ -164,7 +163,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* ---------- Content ---------- */
 
 main {
-  max-width: 1000px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 1.25rem 3rem;
 }
@@ -199,10 +198,7 @@ main li { margin-bottom: 0.4rem; }
   font-size: 0.92rem;
 }
 
-.placeholder {
-  font-style: italic;
-  color: var(--muted);
-}
+.placeholder { font-style: italic; }
 
 /* ---------- Organizers ---------- */
 
@@ -226,7 +222,7 @@ main li { margin-bottom: 0.4rem; }
   overflow: hidden;
   background: var(--theme);
   color: var(--bg);
-  font-family: "Roboto Slab", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 2.6rem;
   font-weight: 700;
   border: 3px solid var(--border);
@@ -260,7 +256,7 @@ footer {
 
 footer p { margin: 0.25rem 0; }
 
-footer a { color: #8fd3e1; }
+footer a { color: var(--footer-link); }
 
 /* ---------- Narrow screens ---------- */
 
