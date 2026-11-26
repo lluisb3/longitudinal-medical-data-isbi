@@ -1,6 +1,6 @@
 # Longitudinal Medical Data Analysis @ ISBI 2027
 
-Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027, Lausanne). It's a single static page served by GitHub Pages, with no build step and no JavaScript.
+Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027, Lausanne). It's a single static page served by GitHub Pages, with no build step, no JavaScript and no third-party requests: fonts and images are served from the repo.
 
 ## Structure
 
@@ -9,10 +9,14 @@ Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027
 | `index.html` | The whole page: nav, banner, partners, introduction, call for papers, speakers, schedule, organizers, contact, footer |
 | `css/style.css` | Styles: theme variables, dark mode (`prefers-color-scheme`), responsive rules (≤ 768 px) |
 | `img/isbi2027-logo.png` | Local copy of the ISBI 2027 logo |
+| `img/lausanne-banner.jpg` | Banner background: Lake Geneva and the Alps from the Lavaux vineyards |
 | `img/logos/` | Partner logos |
 | `img/organizers/` | Organizer photos |
 | `tests/test_site.py` | Structural, content and link checks (standard library only) |
+| `tests/test_followups.py` | Checks for the banner photo, self-hosted fonts and accessibility follow-ups (#3) |
+| `tests/test_followups_audit.py` | Extra checks for #3: banner focus outline, font licenses per family, JPEG metadata, note scope |
 | `tests/test_site_audit.py` | Extra checks: colour contrast (light/dark), layout at phone width, heading order, alt quality, README consistency |
+| `fonts/` | Self-hosted Roboto and Roboto Slab (woff2, latin subset) and their licenses |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `VERSION` | Site version (semantic versioning) |
 
@@ -55,6 +59,18 @@ The page has no JavaScript, so it can't detect image files on its own. When you 
 - **Organizer photos:** `img/organizers/<slug>.jpg`, square, about 300 × 300 px or larger.
   - Slugs: `adrien-depeursinge`, `dorina-thanou`.
   - Without a photo, the card shows a circle with the person's initials: `<div class="photo">AD</div>`.
+- **Banner photo:** `img/lausanne-banner.jpg`, set as a CSS background of `.banner` under a dark overlay (`--banner-overlay-top` / `--banner-overlay-bottom`). It's the site owner's own photo, so no credit is needed.
+  - To replace it: crop to about 3:1, resize to 1920–2560 px wide, save as a progressive JPEG of 350 KB or less, and strip all metadata (EXIF/XMP: camera, date, location).
+  - Keep the full-size original out of git: the file `lac.jpg` in `img/` is listed in `.gitignore`.
+  - White banner text must keep at least 4.5:1 contrast against the overlay even over a white pixel. The tests compute this; darken the overlay if they fail.
+
+## Fonts
+
+Roboto (400, 500, 700) and Roboto Slab (700) are self-hosted in `fonts/` and declared with `@font-face` at the top of `css/style.css`, so visitors' IP addresses are not sent to Google. Licenses: Roboto under the SIL Open Font License 1.1 (`fonts/OFL.txt`), Roboto Slab under Apache 2.0 (`fonts/LICENSE.txt`).
+
+## Accessibility notes
+
+- Links that open a new tab carry `aria-describedby="new-tab-note"`, which points to a hidden "Opens in a new tab" element at the end of the page. Give any new `target="_blank"` link the same attribute; the tests fail otherwise.
 
 ## Placeholders to fill
 
