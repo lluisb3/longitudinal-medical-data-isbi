@@ -199,6 +199,10 @@ section[id] { scroll-margin-top: 4.5rem; }
   background: var(--logo-bg);
 }
 
+/* EPFL is wide, so the narrower logos need more height to look the same size */
+.partners .logo-hesso { height: 76px; }
+.partners .logo-chuv { height: 72px; }
+
 /* ---------- Content ---------- */
 
 main {
@@ -308,6 +312,8 @@ footer a { color: var(--footer-link); }
   .banner-logo img { width: 120px; }
   .partners { gap: 1rem 1.5rem; }
   .partners img { height: 44px; }
+  .partners .logo-hesso { height: 60px; }
+  .partners .logo-chuv { height: 56px; }
   main h2 { font-size: 1.5rem; }
   .dates-box { padding: 0.5rem 1rem 1rem; }
   .team-container { grid-template-columns: 1fr; }
