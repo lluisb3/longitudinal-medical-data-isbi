@@ -5,3 +5,5 @@ _site/
 .sass-cache/
 dist/
 .env
+__pycache__/
+img/lac.jpg
