@@ -79,7 +79,6 @@ Run `grep -n TODO index.html` to list them:
 - `TODO: OpenReview URL`: the submission link, in *Guidelines* (`#cfp`).
 - `TODO: keynote speakers`: two keynotes (`#speakers`).
 - `TODO: detailed program`: the schedule (`#schedule`).
-- `TODO: contact email`: a public contact address (`#contact`). The repo becomes public, so never commit a personal email.
 
 The dates follow the ones ISBI 2027 sets for all workshops. Confirm the workshop date (May 25) with ISBI. Dates appear in the dates box, the banner subtitle and `#schedule`.
 

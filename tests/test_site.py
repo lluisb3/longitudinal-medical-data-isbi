@@ -150,6 +150,8 @@ ORGANIZERS = [
 # partner logo stem -> substring the alt text must contain (case-insensitive)
 PARTNER_LOGOS = {"hes-so-valais": "HES-SO", "chuv": "CHUV", "epfl": "EPFL"}
 
+CONTACT_EMAIL = "adrien.depeursinge@hevs.ch"
+
 FOOTER_TEXT = "© 2027 Longitudinal Medical Data Analysis Workshop @ IEEE ISBI 2027"
 
 
@@ -793,22 +795,23 @@ class TestContact(SiteTestCase):
     def test_contact_invites_questions(self):
         self.assertIn("question", self.section("contact").text().lower())
 
-    def test_contact_email_is_coming_soon_placeholder(self):
+    def test_contact_shows_the_workshop_email_as_mailto_link(self):
         contact = self.section("contact")
-        self.assertIn("coming soon", contact.text().lower())
-        self.assertIn("<!-- TODO: contact email -->", self.site.raw)
-        self.assertIn("TODO: contact email", self.site.comments_in(contact),
-                      "contact TODO comment must be inside #contact")
+        links = [(a.text(), a.attrs.get("href")) for a in contact.find_all("a")
+                 if a.attrs.get("href", "").lower().startswith("mailto:")]
+        self.assertEqual(links, [(CONTACT_EMAIL, "mailto:" + CONTACT_EMAIL)])
 
-    def test_no_fake_email_address(self):
+    def test_contact_placeholder_is_gone(self):
         contact = self.section("contact")
-        self.assertNotRegex(contact.text(), r"[\w.+-]+@[\w-]+\.[\w.]+",
-                            "no email address may appear in #contact yet")
+        self.assertNotIn("coming soon", contact.text().lower())
+        self.assertNotIn("TODO: contact email", self.site.raw)
+
+    def test_only_the_contact_email_appears_on_the_page(self):
+        emails = re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-zA-Z]{2,}", self.site.root.text())
+        self.assertEqual(emails, [CONTACT_EMAIL], "exactly one email, the public contact address")
         mailtos = [a.attrs.get("href") for a in self.site.root.find_all("a")
                    if a.attrs.get("href", "").lower().startswith("mailto:")]
-        self.assertEqual(mailtos, [], "no mailto: links until a real address exists")
-        self.assertNotRegex(self.site.root.text(), r"[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}",
-                            "no email address may appear anywhere on the page")
+        self.assertEqual(mailtos, ["mailto:" + CONTACT_EMAIL])
 
 
 # --------------------------------------------------------------------------
