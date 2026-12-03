@@ -1,6 +1,6 @@
 # Longitudinal Medical Data Analysis @ ISBI 2027
 
-Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027, Lausanne). It's a single static page served by GitHub Pages, with no build step, no JavaScript and no third-party requests: fonts and images are served from the repo.
+Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027, Lausanne). Live at **https://medgift.github.io/longitudinal-medical-data-isbi/**. It's a single static page served by GitHub Pages from the `medgift` organization, with no build step, no JavaScript and no third-party requests: fonts and images are served from the repo.
 
 ## Structure
 
@@ -82,10 +82,14 @@ Run `grep -n TODO index.html` to list them:
 
 The dates follow the ones ISBI 2027 sets for all workshops. Confirm the workshop date (May 25) with ISBI. Dates appear in the dates box, the banner subtitle and `#schedule`.
 
-## Publishing to GitHub Pages
+## Publishing
 
-1. Merge `dev` into `main`.
-2. Make the repository public. On the free plan, Pages needs a public repo.
-3. Go to **Settings › Pages › Build and deployment** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Check the live URL (`https://<user>.github.io/longitudinal-medical-data-isbi/`).
-5. Email the URL to the ISBI 2027 workshop chairs, so they add a "Learn More" link on https://biomedicalimaging.org/2027/workshops/.
+The site is published with GitHub Pages from the public repo `medgift/longitudinal-medical-data-isbi`: **Settings › Pages** → Deploy from a branch, branch `main`, folder `/ (root)`. On the organization's free plan, Pages only works while the repo is public.
+
+To publish changes:
+
+1. Work on a branch from `dev` and open a PR into `dev`.
+2. When `dev` is ready to go live, open a PR from `dev` into `main` and merge it.
+3. Pages redeploys automatically within a minute or two. Check https://medgift.github.io/longitudinal-medical-data-isbi/.
+
+Changing the visibility or the Pages settings needs admin rights on the repo. The medgift owners can grant them.
